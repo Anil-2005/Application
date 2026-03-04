@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rahul Fitness Studio | Begumpet, Hyderabad</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --accent:#FF3D00;
+  --accent2:#FF6B35;
+  --black:#080808;
+  --d1:#0f0f0f;
+  --d2:#161616;
+  --d3:#1e1e1e;
+  --d4:#252525;
+  --wh:#ffffff;
+  --muted:rgba(255,255,255,0.55);
+  --glass:rgba(10,10,10,0.55);
+  --glass-border:rgba(255,255,255,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--wh);overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--accent)}
+a{text-decoration:none;color:inherit}
+
+/* ═══════════════════════════════════════
+   ANIMATED GLASS NAVBAR
+═══════════════════════════════════════ */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  /* Glass base */
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--glass-border);
+  /* Entry animation */
+  animation: navSlideIn 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  transition: background 0.4s ease, box-shadow 0.4s ease, height 0.3s ease;
+}
+#nav.scrolled {
+  background: rgba(8,8,8,0.92);
+  box-shadow: 0 8px 48px rgba(0,0,0,0.7), 0 1px 0 rgba(255,61,0,0.15);
+  height: 58px;
+}
+#nav::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(255,61,0,0.06) 0%, transparent 40%, transparent 60%, rgba(255,61,0,0.04) 100%);
+  pointer-events: none;
+}
+/* Animated bottom border line */
+#nav::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  height: 1.5px; width: 0%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: navLine 1.2s 0.5s ease forwards;
+}
+@keyframes navLine { to { width: 100%; } }
+@keyframes navSlideIn {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* LOGO */
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  animation: fadeInLeft 0.6s 0.3s ease both;
+}
+.logo-box {
+  width: 34px; height: 34px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem; color: #fff; letter-spacing: 1px;
+  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  transition: transform 0.3s ease;
+}
+.nav-logo:hover .logo-box { transform: skewX(-5deg) scale(1.05); }
+.logo-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.45rem; letter-spacing: 3px;
+}
+.logo-name span { color: var(--accent); }
+
+/* NAV LINKS */
+.nav-links {
+  display: flex; align-items: center; gap: 6px;
+  list-style: none;
+  animation: fadeInDown 0.6s 0.4s ease both;
+}
+.nav-links li { position: relative; }
+.nav-links a {
+  display: block;
+  padding: 8px 14px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  border-radius: 4px;
+  transition: color 0.25s ease, background 0.25s ease;
+  position: relative; overflow: hidden;
+}
+/* Hover fill animation */
+.nav-links a::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,61,0,0.08);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+  border-radius: 4px;
+}
+.nav-links a:hover::before { transform: scaleX(1); }
+.nav-links a:hover { color: var(--wh); }
+/* Underline dot */
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: 3px; left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 3px; height: 3px;
+  background: var(--accent); border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+.nav-links a:hover::after { transform: translateX(-50%) scale(1); }
+
+/* Stagger link animation */
+.nav-links li:nth-child(1) a { animation: fadeInDown 0.5s 0.45s ease both; }
+.nav-links li:nth-child(2) a { animation: fadeInDown 0.5s 0.50s ease both; }
+.nav-links li:nth-child(3) a { animation: fadeInDown 0.5s 0.55s ease both; }
+.nav-links li:nth-child(4) a { animation: fadeInDown 0.5s 0.60s ease both; }
+.nav-links li:nth-child(5) a { animation: fadeInDown 0.5s 0.65s ease both; }
+
+/* NAV RIGHT */
+.nav-right {
+  display: flex; align-items: center; gap: 12px;
+  animation: fadeInRight 0.6s 0.5s ease both;
+}
+.nav-badge {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+  color: var(--accent);
+  background: rgba(255,61,0,0.1);
+  border: 1px solid rgba(255,61,0,0.25);
+  padding: 5px 12px; border-radius: 20px;
+  display: flex; align-items: center; gap: 5px;
+}
+.nav-badge::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--accent); border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.6)} }
+.nav-cta {
+  background: var(--accent);
+  color: #fff;
+  padding: 9px 22px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 5px;
+  position: relative; overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(255,61,0,0.35);
+}
+.nav-cta::before {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.4s ease;
+}
+.nav-cta:hover::before { left: 100%; }
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(255,61,0,0.5); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--wh); border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed; top: 68px; left: 0; right: 0;
+  background: rgba(8,8,8,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,61,0,0.2);
+  padding: 20px 28px 28px;
+  z-index: 9998;
+  transform: translateY(-10px); opacity: 0;
+  transition: all 0.3s ease;
+}
+.mobile-menu.open { display: block; transform: translateY(0); opacity: 1; }
+.mobile-menu a {
+  display: block; padding: 12px 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: color 0.2s, padding-left 0.2s;
+}
+.mobile-menu a:hover { color: var(--wh); padding-left: 8px; }
+.mobile-menu .m-cta {
+  display: block; text-align: center;
+  background: var(--accent); color: #fff;
+  padding: 13px; margin-top: 16px; border-radius: 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════
+   HERO — gym image + bold text
+═══════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  padding: 68px 0 0;
+  background: var(--black);
+}
+/* Gym atmosphere background */
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 75% 50%, rgba(255,61,0,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 10% 80%, rgba(255,61,0,0.07) 0%, transparent 55%),
+    linear-gradient(160deg, #0a0a0a 0%, #0f0f0f 50%, #0a0506 100%);
+}
+/* Animated gym grid / weight plate rings */
+.hero-rings {
+  position: absolute; right: -60px; top: 50%;
+  transform: translateY(-50%);
+  width: 600px; height: 600px;
+  opacity: 0.07;
+}
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 2px solid var(--accent);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ringPulse 4s ease-in-out infinite;
+}
+.ring:nth-child(1) { width: 150px; height: 150px; animation-delay: 0s; }
+.ring:nth-child(2) { width: 260px; height: 260px; animation-delay: 0.4s; border-width: 1.5px; }
+.ring:nth-child(3) { width: 380px; height: 380px; animation-delay: 0.8s; border-width: 1px; }
+.ring:nth-child(4) { width: 500px; height: 500px; animation-delay: 1.2s; border-width: 0.5px; }
+@keyframes ringPulse { 0%,100%{opacity:0.7;transform:translate(-50%,-50%) scale(1)} 50%{opacity:0.3;transform:translate(-50%,-50%) scale(1.03)} }
+
+/* Scanlines texture */
+.hero-scan {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 60px;
+  max-width: 1300px; width: 100%;
+  margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 380px;
+  gap: 60px; align-items: center;
+}
+/* Staggered entry */
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--accent);
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin-bottom: 22px;
+  animation: fadeInLeft 0.7s 0.2s ease both;
+}
+.hero-h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 9vw, 9rem);
+  line-height: 0.9; letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+.hero-h1 .l1 { display: block; animation: fadeInLeft 0.7s 0.35s ease both; }
+.hero-h1 .l2 { display: block; color: var(--accent); animation: fadeInLeft 0.7s 0.5s ease both; }
+.hero-h1 .l3 { display: block; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.15); animation: fadeInLeft 0.7s 0.65s ease both; }
+.hero-desc {
+  font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+  color: rgba(255,255,255,0.55); max-width: 460px;
+  margin-bottom: 38px;
+  animation: fadeInLeft 0.7s 0.75s ease both;
+}
+.hero-desc strong { color: var(--wh); font-weight: 600; }
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 48px;
+  animation: fadeInLeft 0.7s 0.85s ease both;
+}
+/* CTA — bright accent */
+.btn-cta {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; padding: 15px 36px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.88rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+  border-radius: 6px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 6px 30px rgba(255,61,0,0.45);
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: inline-block;
+}
+.btn-cta::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transition: left 0.5s ease;
+}
+.btn-cta:hover::after { left: 100%; }
+.btn-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,61,0,0.55); }
+
+.btn-ghost {
+  border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.7); padding: 15px 36px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.88rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  border-radius: 6px;
+  transition: border-color 0.25s, color 0.25s, transform 0.25s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--wh); transform: translateY(-3px); }
+
+/* Hero pills */
+.hero-pills {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  animation: fadeInLeft 0.7s 0.95s ease both;
+}
+.hp {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 8px 14px; border-radius: 6px;
+  font-size: 0.78rem; color: rgba(255,255,255,0.6); font-weight: 500;
+  transition: border-color 0.2s, color 0.2s;
+}
+.hp:hover { border-color: rgba(255,61,0,0.4); color: var(--wh); }
+
+/* Hero info card */
+.hero-card {
+  background: rgba(20,20,20,0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.07);
+  animation: fadeInRight 0.8s 0.6s ease both;
+  position: relative; overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; top: -50%; right: -50%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(255,61,0,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hc-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 2px; margin-bottom: 4px; }
+.hc-loc { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-bottom: 18px; }
+.hc-rate {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,61,0,0.08);
+  border: 1px solid rgba(255,61,0,0.2);
+  padding: 12px 16px; border-radius: 10px;
+  margin-bottom: 14px;
+}
+.hc-stars { color: #FFD700; font-size: 0.88rem; letter-spacing: 1px; display: block; }
+.hc-cnt { font-size: 0.7rem; color: rgba(255,255,255,0.4); }
+.hc-score { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--accent); line-height: 1; }
+.hc-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.hc-tag { font-size: 0.65rem; font-weight: 700; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 20px; color: rgba(255,255,255,0.55); letter-spacing: 0.5px; }
+.hc-div { height: 1px; background: rgba(255,255,255,0.06); margin: 14px 0; }
+.hc-th { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; font-weight: 700; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+.hc-hr { display: flex; justify-content: space-between; font-size: 0.78rem; padding: 5px 0; color: rgba(255,255,255,0.55); }
+.hc-hr b { color: var(--wh); font-weight: 500; }
+.hc-cta {
+  display: block; text-align: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; padding: 13px;
+  border-radius: 8px; font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; margin-top: 18px;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 4px 20px rgba(255,61,0,0.3);
+}
+.hc-cta:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* Stats bar */
+.statsbar {
+  position: relative; z-index: 3;
+  background: var(--d2);
+  border-top: 1px solid rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,61,0,0.12);
+  padding: 20px 60px;
+  display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px;
+}
+.sv { font-family: 'Bebas Neue', sans-serif; font-size: 2.1rem; color: var(--accent); text-align: center; }
+.sl { font-size: 0.7rem; color: rgba(255,255,255,0.4); text-align: center; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* TICKER */
+.tkr { background: var(--accent); padding: 11px 0; overflow: hidden; white-space: nowrap; }
+.tkr-t { display: inline-flex; animation: tk 24s linear infinite; }
+@keyframes tk { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.ti { font-family: 'Barlow Condensed', sans-serif; font-size: 0.74rem; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; padding: 0 28px; color: rgba(255,255,255,0.9); }
+
+/* ═══════════════════════════════════════
+   SECTIONS — alternating dark shades
+═══════════════════════════════════════ */
+.sec { padding: 88px 60px; }
+.sec-1 { background: var(--d1); }  /* #0f0f0f */
+.sec-2 { background: var(--d2); }  /* #161616 */
+.sec-3 { background: var(--d3); }  /* #1e1e1e */
+.sec-4 { background: var(--d1); }
+.sec-5 { background: var(--d2); }
+
+.stag { display: inline-block; font-size: 0.68rem; font-weight: 700; color: var(--accent); background: rgba(255,61,0,0.1); border: 1px solid rgba(255,61,0,0.2); padding: 4px 13px; border-radius: 20px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+.stitle { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem,4.5vw,4rem); line-height: 1.02; margin-bottom: 14px; }
+.stitle em { font-style: normal; color: var(--accent); }
+.ssub { font-size: 0.93rem; font-weight: 300; color: rgba(255,255,255,0.43); line-height: 1.8; max-width: 500px; }
+
+/* WORKOUTS */
+.cgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 44px; }
+.cc {
+  background: var(--d3);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px; padding: 28px 22px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+  cursor: default;
+}
+.cc::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.4s ease; }
+.cc:hover { border-color: rgba(255,61,0,0.3); transform: translateY(-5px); }
+.cc:hover::after { width: 100%; }
+.ci { font-size: 2.2rem; display: block; margin-bottom: 13px; transition: transform 0.3s; }
+.cc:hover .ci { transform: scale(1.1) rotate(-3deg); }
+.cc h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.cc p { font-size: 0.82rem; color: rgba(255,255,255,0.48); line-height: 1.65; margin-bottom: 14px; }
+.cbadge { display: inline-block; font-size: 0.62rem; font-weight: 800; color: var(--accent); background: rgba(255,61,0,0.1); padding: 3px 10px; border-radius: 20px; letter-spacing: 1.5px; text-transform: uppercase; }
+.cnum { position: absolute; top: 10px; right: 16px; font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(255,255,255,0.025); line-height: 1; }
+
+/* MEMBERSHIP */
+.pgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 44px; }
+.pc {
+  background: var(--d1);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px; padding: 30px 26px;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+  cursor: default;
+}
+.pc:hover { transform: translateY(-5px); border-color: rgba(255,61,0,0.2); }
+.pc.hot {
+  background: linear-gradient(160deg, rgba(255,61,0,0.1), rgba(255,107,53,0.04));
+  border: 1px solid rgba(255,61,0,0.38);
+}
+.pbest { position: absolute; top: 14px; right: 14px; background: var(--accent); color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; letter-spacing: 1.5px; text-transform: uppercase; }
+.pname { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 3px; }
+.pdesc { font-size: 0.74rem; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+.pprice { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--accent); line-height: 1; }
+.pprice sup { font-size: 1.2rem; vertical-align: top; margin-top: 10px; }
+.pprice sub { font-size: 0.9rem; color: rgba(255,255,255,0.4); font-family: 'Barlow', sans-serif; font-weight: 300; }
+.pper { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-bottom: 20px; }
+.pdiv { height: 1px; background: rgba(255,255,255,0.06); margin: 16px 0; }
+.pf { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
+.pf li { font-size: 0.82rem; color: rgba(255,255,255,0.62); display: flex; align-items: center; gap: 8px; }
+.pf li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+.pf li.no { color: rgba(255,255,255,0.2); }
+.pf li.no::before { content: '✕'; color: rgba(255,255,255,0.15); }
+.pbtn { display: block; text-align: center; padding: 12px; border-radius: 7px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; transition: all 0.2s; }
+.pbtn-accent { background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #fff; box-shadow: 0 4px 20px rgba(255,61,0,0.35); }
+.pbtn-accent:hover { box-shadow: 0 8px 32px rgba(255,61,0,0.5); transform: translateY(-1px); }
+.pbtn-outline { border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.6); }
+.pbtn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* REVIEWS */
+.rgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 44px; }
+.rc {
+  background: var(--d4);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px; padding: 28px;
+  transition: transform 0.3s, border-color 0.3s;
+  cursor: default;
+}
+.rc:hover { transform: translateY(-5px); border-color: rgba(255,61,0,0.2); }
+.rstars { color: #FFD700; letter-spacing: 2px; font-size: 0.82rem; margin-bottom: 12px; }
+.rtext { font-size: 0.84rem; line-height: 1.75; color: rgba(255,255,255,0.56); margin-bottom: 18px; font-style: italic; }
+.rauth { font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 8px; }
+.rauth::before { content: ''; width: 20px; height: 1.5px; background: var(--accent); }
+.rblock { margin-top: 40px; padding: 36px; background: var(--d3); border-radius: 14px; display: flex; align-items: center; gap: 40px; border: 1px solid rgba(255,61,0,0.15); }
+.rbig { font-family: 'Bebas Neue', sans-serif; font-size: 6rem; color: var(--accent); line-height: 1; }
+.rstar2 { color: #FFD700; font-size: 1.4rem; letter-spacing: 3px; display: block; margin-bottom: 4px; }
+.ri strong { font-size: 1.1rem; display: block; margin-bottom: 3px; }
+.ri p { font-size: 0.8rem; color: rgba(255,255,255,0.38); }
+
+/* LOCATION */
+.lgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; margin-top: 44px; }
+.mapbox { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+.mapbox iframe { width: 100%; height: 360px; border: none; filter: grayscale(25%); display: block; }
+.lcards { display: flex; flex-direction: column; gap: 10px; }
+.lc { background: var(--d3); border-radius: 10px; padding: 18px; border: 1px solid rgba(255,255,255,0.05); display: flex; align-items: flex-start; gap: 13px; transition: border-color 0.3s, transform 0.2s; }
+.lc:hover { border-color: rgba(255,61,0,0.25); transform: translateX(4px); }
+.lico { width: 38px; height: 38px; background: rgba(255,61,0,0.1); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.llbl { font-size: 0.62rem; font-weight: 800; color: var(--accent); letter-spacing: 2.5px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+.lval { font-size: 0.84rem; color: rgba(255,255,255,0.62); line-height: 1.5; }
+.dbtn { display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #fff; padding: 14px; border-radius: 9px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 4px 20px rgba(255,61,0,0.3); margin-top: 4px; }
+.dbtn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* JOIN CTA */
+#join { position: relative; overflow: hidden; text-align: center; padding: 100px 60px; }
+#join::before { content: 'JOIN'; position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: 24vw; color: rgba(255,61,0,0.04); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; white-space: nowrap; }
+#join .stitle { font-size: clamp(3rem,6vw,5.5rem); }
+#join .ssub { margin: 0 auto 32px; text-align: center; max-width: 460px; }
+.jperks { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+.jp { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.45); display: flex; align-items: center; gap: 6px; letter-spacing: 1px; }
+.jp::before { content: '✓'; color: var(--accent); }
+
+/* ═══════════════════════════════════════
+   FOOTER — black
+═══════════════════════════════════════ */
+footer {
+  background: #040404;
+  padding: 56px 60px 28px;
+  border-top: 1px solid rgba(255,61,0,0.12);
+}
+.ftop { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px; margin-bottom: 40px; }
+.fb-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 3px; display: block; margin-bottom: 10px; }
+.fb-logo span { color: var(--accent); }
+.fb-desc { font-size: 0.82rem; color: rgba(255,255,255,0.3); line-height: 1.75; max-width: 250px; }
+.fb-rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; background: rgba(255,61,0,0.08); border: 1px solid rgba(255,61,0,0.18); padding: 6px 14px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+.fcol h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.66rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.fcol ul { list-style: none; }
+.fcol ul li { font-size: 0.82rem; color: rgba(255,255,255,0.32); margin-bottom: 9px; transition: color 0.2s, padding-left 0.2s; cursor: default; }
+.fcol ul li:hover { color: rgba(255,255,255,0.65); padding-left: 5px; }
+.fbot { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.04); }
+.fbot p { font-size: 0.72rem; color: rgba(255,255,255,0.18); }
+.fbot span { color: var(--accent); }
+
+/* SCROLL REVEAL */
+.rv { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.rv.on { opacity: 1; transform: translateY(0); }
+
+/* KEYFRAMES */
+@keyframes fadeInLeft  { from{opacity:0;transform:translateX(-30px)} to{opacity:1;transform:translateX(0)} }
+@keyframes fadeInRight { from{opacity:0;transform:translateX(30px)}  to{opacity:1;transform:translateX(0)} }
+@keyframes fadeInDown  { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+
+/* MOBILE */
+@media(max-width:920px){
+  #nav { padding: 0 18px; }
+  .nav-links, .nav-badge { display: none; }
+  .hamburger { display: flex; }
+  .hero-content { grid-template-columns: 1fr; padding: 32px 20px; }
+  .hero-card { display: none; }
+  .sec, #join { padding: 60px 20px; }
+  .statsbar { padding: 18px 20px; }
+  .cgrid,.pgrid,.rgrid { grid-template-columns: 1fr; }
+  .lgrid { grid-template-columns: 1fr; }
+  .ftop { grid-template-columns: 1fr 1fr; gap: 28px; }
+  footer { padding: 44px 20px 24px; }
+  .rblock { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="logo-box">RF</div>
+    <div class="logo-name">RAHUL <span>FITNESS</span></div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#classes">Workouts</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Visit Us</a></li>
+    <li><a href="#join">Join</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="nav-badge">⭐ 5.0 Google</div>
+    <a href="#membership" class="nav-cta">Get Membership</a>
+  </div>
+
+  <div class="hamburger" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mmenu">
+  <a href="#classes" onclick="closeMenu()">Workouts</a>
+  <a href="#membership" onclick="closeMenu()">Membership</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="#location" onclick="closeMenu()">Visit Us</a>
+  <a href="#join" class="m-cta" onclick="closeMenu()">Get Membership →</a>
+</div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rings">
+    <div class="ring"></div><div class="ring"></div>
+    <div class="ring"></div><div class="ring"></div>
+  </div>
+  <div class="hero-scan"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">⚡ Now Open · Begumpet, Hyderabad</div>
+      <h1 class="hero-h1">
+        <span class="l1">TRAIN</span>
+        <span class="l2">HARDER.</span>
+        <span class="l3">LIVE STRONGER.</span>
+      </h1>
+      <p class="hero-desc">
+        Hyderabad's most <strong>dedicated A/C unisex gym</strong> — certified trainers,
+        premium equipment, and a community built around <strong>real results.</strong>
+      </p>
+      <div class="hero-btns">
+        <a href="#membership" class="btn-cta">Get Membership →</a>
+        <a href="#location" class="btn-ghost">📍 Visit Us</a>
+      </div>
+      <div class="hero-pills">
+        <div class="hp">❄️ Fully A/C</div>
+        <div class="hp">🚹🚺 Unisex</div>
+        <div class="hp">💰 Affordable</div>
+        <div class="hp">🏋️ Expert Trainers</div>
+      </div>
+    </div>
+
+    <!-- Info card -->
+    <div class="hero-card">
+      <div class="hc-name">Rahul Fitness Studio</div>
+      <div class="hc-loc">📍 Greenlands, Begumpet, Hyderabad – 500016</div>
+      <div class="hc-rate">
+        <div>
+          <div class="hc-stars">★★★★★</div>
+          <div class="hc-cnt">45+ Reviews on Google</div>
+        </div>
+        <div class="hc-score">5.0</div>
+      </div>
+      <div class="hc-tags">
+        <span class="hc-tag">A/C Gym</span>
+        <span class="hc-tag">Unisex</span>
+        <span class="hc-tag">Personal Training</span>
+        <span class="hc-tag">Cardio Zone</span>
+      </div>
+      <div class="hc-div"></div>
+      <div class="hc-th">Working Hours</div>
+      <div class="hc-hr"><span>Mon–Sat Morning</span><b>5:00 AM – 11:00 AM</b></div>
+      <div class="hc-hr"><span>Mon–Sat Evening</span><b>5:00 PM – 10:00 PM</b></div>
+      <div class="hc-hr" style="font-size:.72rem;opacity:.5"><span>Sunday</span><b>6:00 AM – 10:30 AM</b></div>
+      <a href="https://maps.app.goo.gl/RuzJYWh4G72yHq1UA" target="_blank" class="hc-cta">📍 Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="statsbar">
+  <div><div class="sv">5.0★</div><div class="sl">Google Rating</div></div>
+  <div><div class="sv">45+</div><div class="sl">Verified Reviews</div></div>
+  <div><div class="sv">2×</div><div class="sl">Daily Sessions</div></div>
+  <div><div class="sv">6 Days</div><div class="sl">Open Per Week</div></div>
+  <div><div class="sv">100%</div><div class="sl">A/C Facility</div></div>
+</div>
+
+<!-- TICKER -->
+<div class="tkr">
+  <div class="tkr-t">
+    <span class="ti">💪 Unisex Gym</span><span class="ti">·</span>
+    <span class="ti">❄️ Fully Air-Conditioned</span><span class="ti">·</span>
+    <span class="ti">⭐ 5.0 on Google</span><span class="ti">·</span>
+    <span class="ti">🏋️ Expert Trainers All Day</span><span class="ti">·</span>
+    <span class="ti">📍 Begumpet, Hyderabad</span><span class="ti">·</span>
+    <span class="ti">💰 Affordable Plans</span><span class="ti">·</span>
+    <span class="ti">💪 Unisex Gym</span><span class="ti">·</span>
+    <span class="ti">❄️ Fully Air-Conditioned</span><span class="ti">·</span>
+    <span class="ti">⭐ 5.0 on Google</span><span class="ti">·</span>
+    <span class="ti">🏋️ Expert Trainers All Day</span><span class="ti">·</span>
+    <span class="ti">📍 Begumpet, Hyderabad</span><span class="ti">·</span>
+    <span class="ti">💰 Affordable Plans</span><span class="ti">·</span>
+  </div>
+</div>
+
+<!-- WORKOUTS — sec-1: #0f0f0f -->
+<section id="classes" class="sec sec-1">
+  <div class="stag">What We Offer</div>
+  <div class="stitle">Workouts for <em>Every Goal</em></div>
+  <p class="ssub">Everything under one fully air-conditioned roof — expert guidance at every step.</p>
+  <div class="cgrid">
+    <div class="cc rv"><span class="cnum">01</span><span class="ci">🏋️</span><h3>Strength Training</h3><p>Barbells, dumbbells, and resistance machines for building raw muscle and functional strength.</p><span class="cbadge">All Levels</span></div>
+    <div class="cc rv"><span class="cnum">02</span><span class="ci">🚴</span><h3>Cardio Zone</h3><p>Modern treadmills, bikes, and ellipticals maintained in excellent condition for peak endurance.</p><span class="cbadge">Daily Access</span></div>
+    <div class="cc rv"><span class="cnum">03</span><span class="ci">🧑‍🏫</span><h3>Personal Training</h3><p>One-on-one certified sessions with custom programs for weight loss, muscle gain or overall fitness.</p><span class="cbadge">Certified</span></div>
+    <div class="cc rv"><span class="cnum">04</span><span class="ci">👩</span><h3>Ladies Section</h3><p>A dedicated, comfortable space for women with all equipment needed for a complete workout.</p><span class="cbadge">Women Only</span></div>
+    <div class="cc rv"><span class="cnum">05</span><span class="ci">🥗</span><h3>Diet & Nutrition</h3><p>Personalized diet plans and expert nutritional guidance to complement your training program.</p><span class="cbadge">Nutrition Support</span></div>
+    <div class="cc rv"><span class="cnum">06</span><span class="ci">🧼</span><h3>Hygienic Facility</h3><p>Sanitizer at every station. Staff-maintained cleanliness for a safe, refreshing workout every time.</p><span class="cbadge">Sanitized Daily</span></div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP — sec-2: #161616 -->
+<section id="membership" class="sec sec-2">
+  <div class="stag">Membership Plans</div>
+  <div class="stitle">Choose Your <em>Plan</em></div>
+  <p class="ssub">Affordable plans for every budget. Visit the gym for latest pricing and offers.</p>
+  <div class="pgrid">
+    <div class="pc rv">
+      <div class="pname">Monthly</div>
+      <div class="pdesc">Perfect to get started</div>
+      <div class="pprice"><sup>₹</sup>999<sub>/mo</sub></div>
+      <div class="pper">Billed monthly</div>
+      <div class="pdiv"></div>
+      <ul class="pf">
+        <li>Full Gym Access (AM + PM)</li>
+        <li>A/C Unisex Facility</li>
+        <li>Cardio Zone Access</li>
+        <li>Trainer Guidance</li>
+        <li class="no">Personal Training Sessions</li>
+        <li class="no">Diet & Nutrition Plan</li>
+      </ul>
+      <a href="#location" class="pbtn pbtn-outline">Enquire Now</a>
+    </div>
+    <div class="pc hot rv">
+      <div class="pbest">Most Popular</div>
+      <div class="pname">Quarterly</div>
+      <div class="pdesc">Best value — save 20%</div>
+      <div class="pprice"><sup>₹</sup>799<sub>/mo</sub></div>
+      <div class="pper">Billed every 3 months</div>
+      <div class="pdiv"></div>
+      <ul class="pf">
+        <li>Full Gym Access (AM + PM)</li>
+        <li>A/C Unisex Facility</li>
+        <li>Cardio Zone Access</li>
+        <li>Daily Trainer Guidance</li>
+        <li>2 Personal Sessions/month</li>
+        <li>Basic Nutrition Plan</li>
+      </ul>
+      <a href="#location" class="pbtn pbtn-accent">Get Started →</a>
+    </div>
+    <div class="pc rv">
+      <div class="pname">Annual</div>
+      <div class="pdesc">Best price — save 40%</div>
+      <div class="pprice"><sup>₹</sup>599<sub>/mo</sub></div>
+      <div class="pper">Billed annually</div>
+      <div class="pdiv"></div>
+      <ul class="pf">
+        <li>Full Gym Access (AM + PM)</li>
+        <li>A/C Unisex Facility</li>
+        <li>Cardio Zone Access</li>
+        <li>Daily Trainer Guidance</li>
+        <li>Unlimited Personal Training</li>
+        <li>Full Diet & Nutrition Plan</li>
+      </ul>
+      <a href="#location" class="pbtn pbtn-outline">Enquire Now</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:18px;font-size:.74rem;color:rgba(255,255,255,0.2)">* Indicative pricing. Visit the gym for exact rates and current offers.</p>
+</section>
+
+<!-- REVIEWS — sec-3: #1e1e1e -->
+<section id="reviews" class="sec sec-3">
+  <div class="stag">Member Stories</div>
+  <div class="stitle">Real People. <em>Real Results.</em></div>
+  <p class="ssub">45+ verified reviews on Google — consistently the best-rated gym in Begumpet.</p>
+  <div class="rgrid">
+    <div class="rc rv">
+      <div class="rstars">★★★★★</div>
+      <p class="rtext">"Equipment is always clean and hygienic. Sanitizers at every station. Cardio, free weights, strength machines — all modern and in excellent condition."</p>
+      <div class="rauth">Google Member Review</div>
+    </div>
+    <div class="rc rv">
+      <div class="rstars">★★★★★</div>
+      <p class="rtext">"Trainer is highly skilled, supportive and approachable. Whether beginner or experienced, you'll feel comfortable and encouraged. Best gym for your goals."</p>
+      <div class="rauth">Google Member Review</div>
+    </div>
+    <div class="rc rv">
+      <div class="rstars">★★★★★</div>
+      <p class="rtext">"Very affordable gym that doesn't compromise on quality. Membership fees are very reasonable — great for serious training without breaking the bank."</p>
+      <div class="rauth">Google Member Review</div>
+    </div>
+  </div>
+  <div class="rblock rv">
+    <div class="rbig">5.0</div>
+    <div class="ri">
+      <span class="rstar2">★★★★★</span>
+      <strong>Rated 5.0 / 5 on Google Maps</strong>
+      <p>45+ verified reviews · Best-rated gym in Begumpet, Hyderabad</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION — sec-4: #0f0f0f -->
+<section id="location" class="sec sec-4">
+  <div class="stag">Find Us</div>
+  <div class="stitle">Come In. <em>Get Started.</em></div>
+  <p class="ssub">Right opposite Canara Bank in Greenlands, Begumpet — easy to find, hard to leave.</p>
+  <div class="lgrid">
+    <div class="mapbox rv">
+      <iframe src="https://maps.google.com/maps?q=17.4355583,78.4550508&z=16&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="lcards rv">
+      <div class="lc"><div class="lico">📍</div><div><span class="llbl">Address</span><div class="lval">7-1-25, 2nd Floor, Opp. Canara Bank<br>Pillar No. C-1418, Greenlands<br>Begumpet, Hyderabad – 500016</div></div></div>
+      <div class="lc"><div class="lico">🕐</div><div><span class="llbl">Working Hours</span><div class="lval">Mon–Sat: 5:00 AM–11:00 AM &amp; 5:00–10:00 PM<br>Sunday: 6:00 AM–10:30 AM only</div></div></div>
+      <div class="lc"><div class="lico">🏢</div><div><span class="llbl">Landmark</span><div class="lval">Opposite Canara Bank, Near Pillar C-1418<br>Greenlands, Begumpet</div></div></div>
+      <div class="lc"><div class="lico">⭐</div><div><span class="llbl">Rating</span><div class="lval">5.0 / 5 on Google Maps · 45+ verified reviews</div></div></div>
+      <a href="https://maps.app.goo.gl/RuzJYWh4G72yHq1UA" target="_blank" class="dbtn">📍 Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN — sec-5: #161616 -->
+<section id="join" class="sec sec-5">
+  <div class="stag" style="display:inline-block">Join Today</div>
+  <div class="stitle">Your Fitness<br><em>Starts Here.</em></div>
+  <p class="ssub">Become part of Begumpet's most dedicated fitness community. Walk in anytime!</p>
+  <div class="jperks">
+    <div class="jp">Fully A/C</div>
+    <div class="jp">Expert Trainers</div>
+    <div class="jp">Affordable Plans</div>
+    <div class="jp">Unisex Access</div>
+    <div class="jp">Modern Equipment</div>
+    <div class="jp">5★ Rated</div>
+  </div>
+  <a href="#location" class="btn-cta" style="font-size:.95rem;padding:16px 48px">Visit the Gym Today →</a>
+</section>
+
+<!-- ══════════════ FOOTER — black ══════════════ -->
+<footer>
+  <div class="ftop">
+    <div>
+      <span class="fb-logo">RAHUL <span>FITNESS</span></span>
+      <p class="fb-desc">A/C Unisex Gym in Begumpet, Hyderabad. Expert training, modern equipment, real results — 6 days a week.</p>
+      <div class="fb-rating">⭐ 5.0 · 45+ Google Reviews</div>
+    </div>
+    <div class="fcol"><h4>Navigate</h4><ul><li>Workouts</li><li>Membership</li><li>Reviews</li><li>Location</li><li>Join</li></ul></div>
+    <div class="fcol"><h4>Services</h4><ul><li>Strength Training</li><li>Cardio Zone</li><li>Personal Training</li><li>Ladies Section</li><li>Diet & Nutrition</li></ul></div>
+    <div class="fcol"><h4>Info</h4><ul><li>Begumpet, Hyd</li><li>Telangana – 500016</li><li>Mon–Sat: 5AM–10PM</li><li>Sunday: 6AM–10:30AM</li><li>⭐ 5.0 on Google</li></ul></div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 Rahul Fitness Studio. All rights reserved.</p>
+    <p>Made for <span>Begumpet, Hyderabad 🔥</span></p>
+  </div>
+</footer>
+
+<script>
+// Navbar: scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Hamburger toggle
+const ham = document.getElementById('ham');
+const mm  = document.getElementById('mmenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mm.classList.toggle('open');
+});
+function closeMenu() {
+  ham.classList.remove('open');
+  mm.classList.remove('open');
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('on'), i * 80);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
